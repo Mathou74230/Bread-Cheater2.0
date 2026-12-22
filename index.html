@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#10172f">
+<title>Bread Cheater 2.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#080d1b;font-family:"Courier New",monospace;color:#eef6ff;display:grid;place-items:center;padding:16px}
+.panel{width:min(100%,460px);background:#14234a;border:2px solid #35eaff;padding:24px 22px 18px;box-shadow:0 0 18px #20dfff25}
+h1{text-align:center;color:#39f4ff;font-size:27px;font-weight:900;letter-spacing:-1px;margin:0 0 17px;text-shadow:0 0 12px #00d9ff75}
+.line{height:2px;background:#48eaff;margin-bottom:23px}
+.section{margin:18px 0}
+.label{font-weight:900;font-size:15px;margin-bottom:9px;color:#e4f6ff}
+button{appearance:none;-webkit-appearance:none;border:3px solid #39efff;background:#102a51;color:#54f5ff;padding:11px 14px;border-radius:2px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;min-width:145px;touch-action:manipulation;transition:background .12s,box-shadow .12s}
+button.active{background:#48f5ff;color:#05213a;border-color:#a9fcff;box-shadow:0 0 8px #35efff,0 0 20px #20eaff,0 0 38px #20eaff85}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+
+input[type=range]{
+  --progress:0%;
+  -webkit-appearance:none;appearance:none;display:block;width:100%;height:8px;
+  margin:16px 0 0;border-radius:999px;outline:none;cursor:pointer;touch-action:pan-y;
+  background:linear-gradient(to right,#39efff 0%,#39efff var(--progress),#26385e var(--progress),#26385e 100%);transition:background .08s linear;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#ffffff;border:2px solid #ffffff;box-shadow:0 0 5px #ffffff90;
+}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:#39efff;border:2px solid #d5fdff;
+  box-shadow:0 0 8px #35efff,0 0 16px #20eaff;
+}
+
+.footer{text-align:center;margin:24px 0 0;font-size:13px;font-weight:900;letter-spacing:1px;color:#d9faff}
+</style>
+</head>
+<body>
+<main class="panel">
+<h1>Bread Cheater 2.0</h1>
+<div class="line"></div>
+<div class="section"><div class="label">Aimbot/Aimassist</div><button type="button" class="toggle" data-key="aim" aria-pressed="false">Toggle Aimbot</button></div>
+<div class="section"><div class="label">Aggression Level</div><input id="level" type="range" min="0" max="100" value="0" aria-label="Aggression Level"></div>
+<div class="section"><div class="label">Wallhacks</div><button type="button" class="toggle" data-key="walls" aria-pressed="false">Toggle Wallhacks</button></div>
+<div class="section"><div class="label">Radar</div><button type="button" class="toggle" data-key="radar" aria-pressed="false">Toggle Radar</button></div>
+<div class="section"><div class="label">Jesus</div><button type="button" class="toggle" data-key="jesus" aria-pressed="false">Toggle Jesus Mode</button></div>
+<div class="footer">Only bread allowed</div>
+</main>
+<script>
+const KEY='bread-cheater-panel-v5';
+const slider=document.getElementById('level');
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+function persist(){state.level=Number(slider.value);try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+document.querySelectorAll('.toggle').forEach(btn=>{
+ const key=btn.dataset.key;
+ const enabled=state[key]===true;
+ btn.classList.toggle('active',enabled);
+ btn.setAttribute('aria-pressed',String(enabled));
+ btn.addEventListener('click',function(){
+   const next=this.getAttribute('aria-pressed')!=='true';
+   this.setAttribute('aria-pressed',String(next));
+   this.classList.toggle('active',next);
+   state[key]=next;
+   persist();
+ });
+});
+slider.value=Number.isFinite(Number(state.level))?Math.max(0,Math.min(100,Number(state.level))):0;
+function paintSlider(){slider.style.setProperty('--progress',slider.value+'%');}
+paintSlider();
+slider.addEventListener('input',()=>{paintSlider();persist();});
+</script>
+</body>
+</html>
